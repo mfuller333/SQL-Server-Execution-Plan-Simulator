@@ -67,14 +67,31 @@
 #sip .px-top span{color:#aee1e1;font-size:13px}
 #sip .px-top button,#sip .px-bar button,#sip .px-bar select{padding:7px 11px;font-size:14px;border:1px solid #9ababf;background:white;color:#0a605b;border-radius:7px;margin:0}
 #sip .px-bar{flex-wrap:wrap;margin:0 0 10px;font-size:14px;color:#39596b}
-#sip .px-guide{margin-right:auto}
+#sip .px-guide{margin-right:auto;line-height:1.4}
+#sip .px-guide strong{display:block;font-size:17px;color:#113448}
+#sip .px-guide span{font-size:13px}
+#sip .px-controls{display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap;margin:0 0 10px;padding:9px 12px;background:#edf6f5;border-radius:9px;color:#154957;font-size:14px}
+#sip .px-nav{display:flex;gap:6px}
+#sip .px-nav button{margin:0;padding:7px 13px;min-height:38px}
+#sip .px-nav button:disabled{background:#f7faf9;color:#637981;box-shadow:none;border-color:#cbdadb;cursor:default}
+#sip #spflowplay{color:white;background:#00685e;border-color:#00685e;min-width:96px}
+#sip #spflowposition{font-variant-numeric:tabular-nums}
+#sip .px-route{display:grid;flex:1 1 370px;grid-template-columns:minmax(0,1fr) minmax(58px,28%) minmax(0,1fr);align-items:center;gap:12px;min-height:40px;line-height:1.22;font-size:13px;font-weight:650}
+#sip #spflowto{text-align:right}
+#sip .px-rail{position:relative;background:#29756e;height:2px}
+#sip .px-rail:before{content:'';position:absolute;top:-4px;left:-1px;border:5px solid transparent;border-right:8px solid #29756e;border-left:0}
+#sip .px-current{color:#00685e}
+#sip .px-current path:first-child{stroke-width:2.6}
+#sip .px-packet{position:absolute;display:block;width:11px;height:11px;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);background:#ffb335;box-shadow:0 0 0 1.5px #884303,0 0 0 4px #ffe4a785;z-index:1;top:50%}
+#sip .px-packet[hidden]{display:none}
 #sip #spviewerBody{min-height:0;padding:14px 18px;overflow:auto;overscroll-behavior:contain}
 #sip .px-graph{background:radial-gradient(#dce8ed 1px,transparent 1px) 0 0/14px 14px,#f8fbfc;container-type:inline-size;border:1px solid #ccdee5;border-radius:11px;padding:5px}
 #sip .px-chart{position:relative;margin:auto;height:var(--ht);max-width:var(--cap);width:100%}
 #sip .px-lines{position:absolute;inset:0;width:100%;height:100%;color:#398087;pointer-events:none}
-#sip button.px-op{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;position:absolute;margin:0;left:calc(var(--x) + 1.05%);top:var(--y);transform:translateY(-50%);width:calc(var(--cw) - 2.1%);min-height:74px;max-height:109px;padding:4px 2px;background:white;border:1px solid #97b4c4;border-radius:8px;font:500 12px/1.16 system-ui,sans-serif;color:#123d58;white-space:normal;text-align:center;overflow-wrap:anywhere;box-shadow:0 1px 2px #17384512}
+#sip button.px-op{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;position:absolute;margin:0;left:var(--x);top:var(--y);transform:translateY(-50%);width:var(--cw);min-height:78px;max-height:109px;padding:4px 2px;background:white;border:1px solid #97b4c4;border-radius:8px;font:500 12px/1.16 system-ui,sans-serif;color:#123d58;white-space:normal;text-align:center;overflow-wrap:anywhere;box-shadow:0 1px 2px #17384512}
 #sip button.px-op svg,#sip .px-outline svg{display:block;width:21px;height:21px;flex:none;color:#14625f}
-#sip button.px-op .px-id{font:700 10px/1.16 ui-monospace,Consolas,monospace;color:#866113}
+#sip button.px-op .px-id{font:750 12px/1.25 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#855509}
+#sip button.px-op[aria-pressed=true] .px-id{color:#005750}
 #sip button.px-op em{font:650 11.5px/1.25 system-ui,sans-serif;color:#116c62}
 #sip button.px-op:hover,#sip button.px-op[aria-pressed=true],#sip .px-outline button:hover{color:#073e42;border-color:#00695e;box-shadow:0 0 0 1px #00695e;background:#e3f6f1}
 #sip .px-detail{margin:12px 0;border-left:4px solid #00756c;padding:8px 14px;background:#f1f8f6;border-radius:0 8px 8px 0}
@@ -85,23 +102,36 @@
 #sip .px-outline button{display:flex;align-items:center;gap:7px;padding:7px;background:white;color:#143e51;font:600 13px/1.3 system-ui,sans-serif;text-align:left;border:1px solid #c8dbdf;width:calc(100% - var(--dep)*11px);margin:4px 0 4px calc(var(--dep)*11px);overflow-wrap:anywhere}
 #sip .px-outline b{margin-left:auto}
 @media(min-width:900px){#sip dialog .px-stats{grid-template-columns:repeat(6,minmax(0,1fr))}}
-#sip .px-tall{display:flex;flex-direction:column;gap:4px;height:auto}
-#sip .px-tall .px-lines{display:none}
-#sip .px-tall button.px-op{position:static;transform:none;flex-direction:row;min-height:42px;max-height:none;flex-wrap:wrap;text-align:left;gap:6px;justify-content:flex-start;margin-left:calc(var(--dep)*11px);width:calc(100% - var(--dep)*11px);padding:6px}
-@container(max-width:960px){#sip .px-chart{height:auto;display:flex;flex-direction:column;gap:4px;max-height:42dvh;overflow:auto;padding:4px;box-sizing:border-box}
-#sip .px-chart .px-lines{display:none}
-#sip .px-chart button.px-op{position:static;transform:none;flex-direction:row;min-height:42px;max-height:none;flex-wrap:wrap;text-align:left;gap:6px;justify-content:flex-start;margin-left:calc(var(--dep)*9px);width:calc(100% - var(--dep)*9px);padding:6px;flex:none}
+#sip .px-tall{height:auto;display:flex;flex-direction:column;gap:5px;max-height:min(40dvh,var(--limit,460px));overflow:auto;overscroll-behavior:contain;padding:4px}
+#sip .px-tall .px-lines,#sip .px-tall .px-packet{display:none}
+#sip .px-tall button.px-op{position:static;transform:none;flex-direction:row;min-height:46px;max-height:none;flex-wrap:wrap;text-align:left;gap:7px;justify-content:flex-start;width:100%;padding:7px;flex:none}
+#sip .px-tall .px-op em{margin-left:auto}
+@container(max-width:1080px){
+#sip .px-chart{height:auto;display:flex;flex-direction:column;gap:5px;max-height:min(40dvh,var(--limit,460px));overflow:auto;overscroll-behavior:contain;padding:4px}
+#sip .px-chart .px-lines,#sip .px-chart .px-packet{display:none}
+#sip .px-chart button.px-op{position:static;transform:none;flex-direction:row;min-height:46px;max-height:none;flex-wrap:wrap;text-align:left;gap:7px;justify-content:flex-start;width:100%;padding:7px;flex:none}
 #sip .px-chart .px-op em{margin-left:auto}
-#sip .px-chart .px-op .px-id{min-width:29px}
-#sip .px-chart .px-op .px-id:before{content:'↳ '}
-#sip .px-chart .px-op:first-of-type .px-id:before{content:''}}
+}
 @media(max-width:767px){
 #sip .px-io pre,#sip .px-detail pre{padding:12px;font-size:14px}
 #sip .px-top{padding:10px 12px}#sip .px-top h2{font-size:17px}
 #sip #spviewerBody{padding:10px}#sip .px-detail{padding:7px 8px}
-#sip .px-guide{font-size:0}#sip .px-guide:after{content:'Each input is indented beneath its parent. Select a node.';font-size:13px}
+#sip .px-bar{gap:7px;font-size:12px}
+#sip .px-guide{width:100%;line-height:1.3}
+#sip .px-guide strong{font-size:16px}
+#sip .px-bar label{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+#sip .px-bar select,#sip .px-bar button{font-size:12px;padding:6px;min-height:38px}
+#sip .px-controls{gap:5px;padding:7px;font-size:12px;justify-content:space-between}
+#sip .px-nav{gap:4px}#sip .px-nav button{font-size:13px;padding:5px 8px;min-height:40px}
+#sip #spflowplay{min-width:80px}
+#sip .px-route{flex-basis:100%;gap:8px;font-size:12px;min-height:44px}
+#sip .px-chart button.px-op{padding:6px 7px;gap:4px 6px;line-height:1.25;min-height:48px}
+#sip .px-chart button.px-op .px-id{min-width:43px}
+#sip .px-chart button.px-op svg{width:17px;height:17px}
+#sip .px-detail h3{font-size:16px}
 #sip .px-stats span{font-size:11.5px;padding:6px}#sip .px-stats b{font-size:15px}
 }
+@media(max-width:480px){#sip #spflowposition{width:74px;text-align:right}#sip .px-chart{--limit:32dvh}}
 
 
 #sip .px-reading{margin:0 0 12px;font-size:15px}#sip .px-reading summary{cursor:pointer;color:#00685e;font-weight:600}#sip .px-reading p{margin:8px 0;max-width:82ch}
@@ -165,10 +195,13 @@ function graph(p){
  const map=new Map(p.nodes.map(n=>[n.id,n])),first=p.nodes[0],parts=[],edges=[];
  let leaf=0,depth=0;
  function place(n,d,role,up){
-   const k={...n,d,role,up};parts.push(k);depth=Math.max(depth,d);
+   const k={...n,d,role,up};depth=Math.max(depth,d);
    let kids=n.child.map((id,j)=>place(map.get(id),d+1,roleName(n,j),n.id));
    k.y=kids.length?(kids[0].y+kids[kids.length-1].y)/2:leaf++;
    for(const child of kids)edges.push([child,k]);
+   // Number each input subtree before its consumer. Leave the Showplan IDs intact.
+   if(up!==null)k.step=parts.length+1;
+   parts.push(k);
    return k;
  }
  place({op:'SELECT',id:-1,logical:'Statement',actual:p.returned??first.actual,est:first.est,child:[first.id],notes:[]},0,'',null);
@@ -179,16 +212,17 @@ function pict(n){
  return '<svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>';
 }
 function planMarkup(g,p){
- const w=100/g.cols,h=112*g.leaf;
+ const w=100/g.cols,h=112*g.leaf,gap=w*.12;
  const wires=g.edges.map(([c,b])=>{
-   const r=c.d*w+1.05,l=(b.d+1)*w-1.05,y=56+b.y*112,z=56+c.y*112;
-   return '<path d="M'+r*10+' '+z+'H'+c.d*w*10+'V'+y+'H'+(l*10+4)+'" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M'+(l*10+7)+' '+(y-4)+'l-7 4 7 4Z" fill="currentColor"/>';
+   const r=c.d*w+gap,l=c.d*w-gap,y=56+b.y*112,z=56+c.y*112;
+   return '<g data-edge="'+c.step+'"><path d="M'+r*10+' '+z+'H'+c.d*w*10+'V'+y+'H'+(l*10+4)+'" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M'+(l*10+7)+' '+(y-4)+'l-7 4 7 4Z" fill="currentColor"/></g>';
  }).join('');
- return '<div class="px-chart'+(g.cols>8||g.leaf>7?' px-tall':'')+'" style="--ht:'+h+'px;--cw:'+w+'%;--cap:'+Math.max(400,g.cols*159)+'px"><svg class="px-lines" aria-hidden="true" viewBox="0 0 1000 '+h+'" preserveAspectRatio="none">'+wires+'</svg>'+g.parts.map(n=>{
+ return '<div class="px-chart'+(g.cols>8||g.leaf>7?' px-tall':'')+'" style="--ht:'+h+'px;--cw:'+(w-2*gap)+'%;--cap:'+Math.max(430,g.cols*165)+'px"><svg class="px-lines" aria-hidden="true" viewBox="0 0 1000 '+h+'" preserveAspectRatio="none">'+wires+'</svg><i class="px-packet" aria-hidden="true" hidden></i>'+g.parts.map(n=>{
   const o=shortObj(n);
   let label=o||((n.logical!==n.op&&n.id!==-1)?n.logical:'');
   if(o&&/Lookup/.test(n.logical||''))label+=' · '+n.logical;
-  return '<button type="button" data-rel="'+n.id+'" aria-pressed="false" class="px-op" style="--x:'+n.d*w+'%;--y:'+(56+n.y*112)+'px;--dep:'+Math.min(n.d,8)+'"><span class="px-id">'+hx(n.role)+(n.id>=0?' #'+n.id:'Result')+'</span>'+pict(n)+'<b>'+hx(n.op)+'</b>'+(label?'<span>'+hx(label)+'</span>':'')+'<em>'+nf(n.actual)+(n.actual===1?' row':' rows')+'</em></button>';
+  const tag=n.step?'Step '+n.step+(n.role?' · '+hx(n.role):''):'Result';
+  return '<button type="button" data-rel="'+n.id+'" aria-pressed="false" class="px-op" style="--x:'+(n.d*w+gap)+'%;--y:'+(56+n.y*112)+'px;--dep:'+Math.min(n.d,8)+'"><span class="px-id">'+tag+'</span>'+pict(n)+'<b>'+hx(n.op)+'</b>'+(label?'<span>'+hx(label)+'</span>':'')+'<em>'+rowLabel(n)+'</em></button>';
  }).join('')+'</div>';
 }
 function describe(p,n){
@@ -213,46 +247,121 @@ function detail(p,n){
  if(p.model)pairs=pairs.filter(([k])=>['Output rows','Rows out','Rows read','Executions'].includes(k));
  const vals=pairs.map(([k,v])=>'<span>'+k+'<b>'+hx(typeof v==='string'?v:nf(v))+'</b></span>').join('');
  const bits=[n.obj,n.idx,n.direction,...(n.notes||[])].filter(Boolean);
- return '<h3>'+hx([n.id<0?'Statement':'Node '+n.id,n.op,n.id>=0&&n.logical!==n.op?n.logical:'',n.role].filter(Boolean).join(' · '))+'</h3><p>'+hx(describe(p,n))+'</p><div class="px-stats">'+vals+'</div>'+(bits.length?'<pre>'+hx(bits.join('\n'))+'</pre>':'')+'<p class="px-foot">'+(p.model?'Illustrative counts only.':'A dash means the plan did not report that counter. Runtime totals include all executions and threads. The diagram shows row flow, not a timeline.')+'</p>';
+ const title=[n.step?'Step '+n.step:'Result',n.op,n.step&&n.logical!==n.op?n.logical:'',n.role,n.step&&!p.model?'SQL Server Node ID '+n.id:''];
+ return '<h3>'+hx(title.filter(Boolean).join(' · '))+'</h3><p>'+hx(describe(p,n))+'</p><div class="px-stats">'+vals+'</div>'+(bits.length?'<pre>'+hx(bits.join('\n'))+'</pre>':'')+'<p class="px-foot">'+(p.model?'Illustrative counts only.':'A dash means the plan did not report that counter. Runtime totals include all executions and threads.')+'</p>';
+}
+
+function rowLabel(n){return n.actual==null?'Rows unknown':nf(n.actual)+(n.actual===1?' row':' rows')}
+function controls(){
+ return '<div class="px-controls"><div class="px-nav">'+
+  '<button type="button" id="spflowback" aria-label="Previous step">Back</button>'+
+  '<button type="button" id="spflowplay">Play rows</button>'+
+  '<button type="button" id="spflownext" aria-label="Next step">Next</button></div>'+
+  '<strong id="spflowposition"></strong><div class="px-route" aria-hidden="true">'+
+  '<span id="spflowto"></span><span class="px-rail"><i id="spflowdot" class="px-packet" hidden></i></span><span id="spflowfrom"></span></div></div>';
+}
+let stopFlow=()=>{};
+function walkthrough(body,p,g,chosen){
+ const buttons=Array.from(body.querySelectorAll('[data-rel]')),info=body.querySelector('.px-detail');
+ const chart=body.querySelector('.px-chart'),packet=chart.querySelector('.px-packet');
+ const list=g.parts,last=list.length-1,byId=new Map(list.map(n=>[n.id,n]));
+ const play=$('flowplay'),back=$('flowback'),next=$('flownext'),dot=$('flowdot');
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const duration=2100;
+ let index=0,frame=0,running=false,elapsed=0,previous=null,edge,path,length=0;
+ function draw(){
+   const progress=Math.max(0,Math.min(1,(elapsed/duration-.12)/.76));
+   const moving=!!path&&list[index].actual>0&&!motion.matches&&progress>0&&progress<1;
+   packet.hidden=dot.hidden=!moving;
+   if(!moving)return;
+   const point=path.getPointAtLength(progress*length);
+   packet.style.left=point.x/10+'%';packet.style.top=point.y+'px';
+   dot.style.left=(100-100*progress)+'%';
+ }
+ function sync(){
+   play.textContent=running?'Pause':index===last?'Replay':elapsed>0?'Resume':'Play rows';
+   back.disabled=index===0;next.disabled=index===last;
+   info.setAttribute('aria-live',running?'off':'polite');
+ }
+ function pause(){
+   cancelAnimationFrame(frame);running=false;previous=null;sync();
+ }
+ function pick(k){
+   index=k;elapsed=0;
+   const n=list[k],dest=byId.get(n.up),b=buttons[k];
+   if(!dest)pause();
+   if(edge)edge.classList.remove('px-current');
+   edge=dest?chart.querySelector('[data-edge="'+n.step+'"]'):null;
+   if(edge)edge.classList.add('px-current');
+   path=edge&&edge.querySelector('path');
+   length=path?path.getTotalLength():0;
+   sync();draw();
+   $('flowposition').textContent=(dest?'Step '+n.step+' of '+last:'Result')+' · '+rowLabel(n);
+   $('flowfrom').textContent=n.op;
+   $('flowto').textContent=dest?dest.op:'Client';
+   info.innerHTML=detail(p,n);
+   for(const el of buttons)el.setAttribute('aria-pressed',String(el===b));
+   if(b&&chart.scrollHeight>chart.clientHeight+1){
+     const top=b.offsetTop,bottom=top+b.offsetHeight;
+     if(top<chart.scrollTop)chart.scrollTop=Math.max(0,top-5);
+     else if(bottom>chart.scrollTop+chart.clientHeight)chart.scrollTop=bottom-chart.clientHeight+5;
+   }
+ }
+ function tick(now){
+   if(!running||!dialog.open)return;
+   if(previous!==null)elapsed+=Math.min(100,now-previous);
+   previous=now;
+   if(elapsed>=duration)pick(index+1);else draw();
+   if(running)frame=requestAnimationFrame(tick);
+ }
+ function start(){
+   if(index===last)pick(0);
+   running=true;sync();frame=requestAnimationFrame(tick);
+ }
+ function step(k){pause();pick(k)}
+ play.onclick=()=>running?pause():start();
+ back.onclick=()=>step(Math.max(0,index-1));
+ next.onclick=()=>step(Math.min(last,index+1));
+ buttons.forEach((b,k)=>b.onclick=()=>{
+   step(k);info.querySelector('h3').scrollIntoView({block:'nearest'});
+ });
+ stopFlow=pause;
+ pick(Math.max(0,list.findIndex(n=>n.id===chosen)));
+ if(chosen==null&&!motion.matches)start();
 }
 
 let pendingTicket=0,gateTimer,reqController;
 const dialog=$('viewer');
+dialog.addEventListener('close',()=>{if(!dialog.open)stopFlow()});
 function planName(p){return p.model?'Teaching model':p.live?'Local SQL Server · actual plan':'Saved actual plan · '+p.key}
 function labelLevel(p){
  const base=p.level==='170legacy'?'170':p.level;
  if(p.model)return 'No engine capture';
  return (p.live?'Optimizer setting ':'Compatibility ')+base+' · CE '+p.ce+' · SQL Server '+p.ver;
 }
-function showFull(i,chosen=-1) {
+function showFull(i,chosen) {
+ stopFlow();
  const a=results[i];if(!a)return;
  const p=planFor(a,i),g=graph(p),which=i?'B':'A';
  $('viewerTitle').textContent='Query '+which+' · '+planName(p);
  $('viewerSub').textContent=labelLevel(p);
  const body=$('viewerBody');
  const same=results[1-i];
- body.innerHTML='<div class="px-bar"><span class="px-guide">Follow the arrows toward SELECT. Select a node to inspect it.</span>'+
+ body.innerHTML='<div class="px-bar"><div class="px-guide"><strong>Data Flow Walkthrough</strong><span>Follow the rows from right to left. Steps show data flow, not execution timing.</span></div>'+
  (p.model||p.live?'':'<label>Compatibility <select id="spjump">'+$('compat').innerHTML+'</select></label>')+
- (same?'<button type="button" id="spother">View Query '+(i?'A':'B')+'</button>':'')+'</div>'+
+ (same?'<button type="button" id="spother">View Query '+(i?'A':'B')+'</button>':'')+'</div>'+controls()+
  '<div class="px-graph" role="group" aria-label="Full plan for Query '+which+'">'+planMarkup(g,p)+'</div><section class="px-detail" aria-live="polite"></section>'+
  (p.warning?.length?'<p class="px-warning">Plan warnings · '+hx(p.warning.join(', '))+'</p>':'')+
  '<details class="px-io"><summary>'+ (p.model?'Editor text':'SQL used for this execution')+'</summary><pre>'+hx(p.sql)+'</pre></details>'+stats(p)+
  (p.xml?'<button id="spsaveplan" type="button">Download actual .sqlplan</button>':'');
- const buttons=body.querySelectorAll('[data-rel]'),info=body.querySelector('.px-detail');
- function pick(id){
-   const n=g.parts.find(b=>b.id===id)||g.parts[0];
-   info.innerHTML=detail(p,n);
-   for(const b of buttons)b.setAttribute('aria-pressed',String(Number(b.dataset.rel)===n.id));
- }
- for(const b of buttons)b.onclick=()=>{pick(Number(b.dataset.rel));info.scrollIntoView({block:'nearest'})};
  if(same)$('other').onclick=()=>showFull(1-i);
  if(!p.live&&!p.model){
    $('jump').value=p.level;
    $('jump').onchange=()=>{const v=$('jump').value;$('compat').value=v;$('compat').onchange();if(results[i])showFull(i);else dialog.close()};
  }
  if(p.xml)$('saveplan').onclick=()=>{const url=URL.createObjectURL(new Blob([p.xml],{type:'application/xml'})),link=document.createElement('a');link.download='Query-'+which+'.sqlplan';link.href=url;link.click();setTimeout(()=>URL.revokeObjectURL(url),5000)};
- pick(chosen);
  if(!dialog.open)dialog.showModal();dialog.scrollTop=0;body.scrollTop=0;
+ walkthrough(body,p,g,chosen);
 }
 $('dismiss').onclick=()=>dialog.close();
 function openButton(p,i){
@@ -265,7 +374,7 @@ function attachView(box,a,i){
  for(const b of box.querySelectorAll('.jp-node')){
   const n=p.nodes.find(map[b.dataset.step]||(()=>false));
   const fn=b.onclick;
-  b.onclick=()=>{fn();const nodeBox=box.querySelector('.px-more');nodeBox.textContent=n?'Inspect node '+n.id+' · '+n.op:'Inspect SELECT';nodeBox.hidden=false;nodeBox.onclick=()=>showFull(i,n?.id??-1)};
+  b.onclick=()=>{fn();const nodeBox=box.querySelector('.px-more');nodeBox.textContent=n?'Inspect '+n.op:'Inspect SELECT';nodeBox.hidden=false;nodeBox.onclick=()=>showFull(i,n?.id??-1)};
  }
 }
 function diag(sql,err){
